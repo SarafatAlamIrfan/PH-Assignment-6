@@ -1,9 +1,11 @@
+import Navbar from "./components/Navbar";
+
 function App() {
   return (
     <div>
-      <h1 className="text-4xl font-extrabold text-center py-20">DigiTools</h1>
+      <Navbar cartCount={0} />
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
