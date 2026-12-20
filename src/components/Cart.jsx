@@ -1,4 +1,10 @@
-const Cart = ({ cart }) => {
+const Cart = ({ cart, handleRemove, handleCheckout }) => {
+  // total price of all products in the cart
+  let total = 0;
+  cart.forEach((item) => {
+    total = total + item.price;
+  });
+
   return (
     <div className="bg-white border-2 border-[#F2F2F2] rounded-2xl p-5 md:p-10 flex flex-col gap-6">
       <h3 className="text-[#101727] font-bold text-2xl">Your Cart</h3>
@@ -18,10 +24,30 @@ const Cart = ({ cart }) => {
                 <h4 className="text-[#101727] font-semibold text-lg md:text-xl">{item.name}</h4>
                 <p className="text-[#627382] font-medium text-base leading-5">${item.price}</p>
               </div>
-              <button className="text-[#FF3980] font-bold text-base cursor-pointer">Remove</button>
+              <button
+                onClick={() => handleRemove(item)}
+                className="text-[#FF3980] font-bold text-base cursor-pointer"
+              >
+                Remove
+              </button>
             </div>
           ))}
         </div>
+      )}
+
+      {cart.length > 0 && (
+        <>
+          <div className="flex items-center justify-between gap-6">
+            <p className="text-[#627382] text-base">Total:</p>
+            <p className="text-[#101727] font-bold text-2xl">${total}</p>
+          </div>
+          <button
+            onClick={handleCheckout}
+            className="bg-gradient text-white font-bold text-base rounded-full h-[52px] w-full cursor-pointer"
+          >
+            Proceed to Checkout
+          </button>
+        </>
       )}
     </div>
   );

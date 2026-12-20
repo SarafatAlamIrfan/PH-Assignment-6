@@ -2,7 +2,7 @@ import { useState } from "react";
 import ProductCard from "./ProductCard";
 import Cart from "./Cart";
 
-const Products = ({ products, cart, handleAddToCart }) => {
+const Products = ({ products, cart, handleAddToCart, handleRemove, handleCheckout }) => {
   // products section is visible by default
   const [showCart, setShowCart] = useState(false);
 
@@ -36,7 +36,7 @@ const Products = ({ products, cart, handleAddToCart }) => {
         </div>
 
         {showCart ? (
-          <Cart cart={cart} />
+          <Cart cart={cart} handleRemove={handleRemove} handleCheckout={handleCheckout} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px]">
             {products.map((product) => (
