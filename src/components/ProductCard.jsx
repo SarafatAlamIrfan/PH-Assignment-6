@@ -1,4 +1,4 @@
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, handleAddToCart, isAdded }) => {
   const { name, description, price, period, tag, tagType, features, icon } = product;
 
   // short text for the period
@@ -47,8 +47,12 @@ const ProductCard = ({ product }) => {
         ))}
       </ul>
 
-      <button className="mt-auto bg-gradient text-white font-bold text-base rounded-full h-[52px] w-full cursor-pointer">
-        Buy Now
+      <button
+        onClick={() => handleAddToCart(product)}
+        disabled={isAdded}
+        className={`mt-auto bg-gradient text-white font-bold text-base rounded-full h-[52px] w-full ${isAdded ? "opacity-60 cursor-not-allowed" : "cursor-pointer"}`}
+      >
+        {isAdded ? "Added to Cart" : "Buy Now"}
       </button>
     </div>
   );

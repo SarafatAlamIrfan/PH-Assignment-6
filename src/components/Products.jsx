@@ -2,7 +2,7 @@ import { useState } from "react";
 import ProductCard from "./ProductCard";
 import Cart from "./Cart";
 
-const Products = ({ products }) => {
+const Products = ({ products, cart, handleAddToCart }) => {
   // products section is visible by default
   const [showCart, setShowCart] = useState(false);
 
@@ -30,17 +30,22 @@ const Products = ({ products }) => {
               onClick={() => setShowCart(true)}
               className={`w-[120px] h-[50px] rounded-full text-base cursor-pointer ${showCart ? activeBtn : normalBtn}`}
             >
-              Cart (0)
+              Cart ({cart.length})
             </button>
           </div>
         </div>
 
         {showCart ? (
-          <Cart />
+          <Cart cart={cart} />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[30px]">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                handleAddToCart={handleAddToCart}
+                isAdded={cart.some((item) => item.id === product.id)}
+              />
             ))}
           </div>
         )}

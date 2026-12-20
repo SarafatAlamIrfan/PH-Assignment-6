@@ -6,6 +6,7 @@ import Products from "./components/Products";
 
 function App() {
   const [products, setProducts] = useState([]);
+  const [cart, setCart] = useState([]);
 
   // load products from json file
   useEffect(() => {
@@ -14,12 +15,26 @@ function App() {
       .then((data) => setProducts(data));
   }, []);
 
+  // add a product to the cart
+  const handleAddToCart = (product) => {
+    const alreadyAdded = cart.find((item) => item.id === product.id);
+    if (alreadyAdded) {
+      return;
+    }
+    const newCart = [...cart, product];
+    setCart(newCart);
+  };
+
   return (
     <div>
-      <Navbar cartCount={0} />
+      <Navbar cartCount={cart.length} />
       <Banner />
       <Stats />
-      <Products products={products} />
+      <Products
+        products={products}
+        cart={cart}
+        handleAddToCart={handleAddToCart}
+      />
     </div>
   );
 }
